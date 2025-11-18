@@ -1,7 +1,7 @@
 import type { Document } from "langchain";
 import { TextExtractor } from "./text-extractor.js";
 
-interface DocumentLoader {
+export interface DocumentLoader {
     load(): Promise<Document[]>;
 }
 
