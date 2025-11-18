@@ -35,12 +35,10 @@
     "author": "André Thomas",
     "license": "ISC",
     "dependencies": {
-        "langchain": "^1.0.4",
-        "mime-types": "^3.0.1"
+        "langchain": "^1.0.4"
     },
     "devDependencies": {
         "@langchain/community": "^1.0.2",
-        "@types/mime-types": "^3.0.1",
         "@types/node": "^24.10.1",
         "pdf-parse": "^2.4.5",
         "tesseract.js": "^4.1.4",
