@@ -1,0 +1,26 @@
+{
+    "name": "@repo/langchain-text-extractor-bulk",
+    "version": "0.0.1",
+    "description": "",
+    "type": "module",
+    "scripts": {
+        "tc": "tsc --noEmit",
+        "tc:watch": "tsc --noEmit --watch",
+        "prebuild": "rm -rf dist",
+        "build": "tsc",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "main": "./dist/index.js",
+    "keywords": [],
+    "author": "André Thomas",
+    "license": "ISC",
+    "dependencies": {
+        "@repo/langchain-text-extractor": "workspace:*",
+        "tesseract.js": "^4.1.4",
+        "xlsx": "^0.18.5"
+    },
+    "devDependencies": {
+        "@types/mime-types": "^3.0.1",
+        "@types/node": "^24.10.1"
+    }
+}
