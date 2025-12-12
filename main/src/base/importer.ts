@@ -5,7 +5,7 @@ export enum DefaultExtractor {
     JSON = "@repo/langchain-text-extractor/json",
     PDF = "@repo/langchain-text-extractor/pdf",
     RAW = "@repo/langchain-text-extractor/raw",
-    SHEET = "@repo/langchain-text-extractor/xlsx",
+    SHEET = "@repo/langchain-text-extractor/sheet",
     IMAGE_TESSERACT = "@repo/langchain-text-extractor/tesseract",
 }
 

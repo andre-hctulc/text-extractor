@@ -24,7 +24,7 @@ export class ExtractorRegistry {
 
     #initPromise: Promise<void> | undefined;
 
-    async init() {
+    async init(): Promise<void> {
         if (this.#initPromise) {
             return this.#initPromise;
         }

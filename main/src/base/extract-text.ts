@@ -36,8 +36,14 @@ export async function extractText(
         return await extractor.extractText(file);
     } catch (error) {
         if (logOriginalErrorCause) {
-            console.error("Error during text extraction:");
-            console.error(error);
+            console.error(
+                `Error during text extraction:\n${
+                    error instanceof Error ? error.stack || error.message : String(error)
+                }`
+            );
+        }
+        if (error instanceof ExtractError) {
+            throw error;
         }
         throw new ExtractError("Error during text extraction", { cause: error });
     }
