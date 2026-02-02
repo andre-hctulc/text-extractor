@@ -1,5 +1,7 @@
 export class ExtractError extends Error {
-    constructor(message: string, options?: ErrorOptions) {
+    readonly tag: string;
+    constructor(message: string, tag?: string, options?: ErrorOptions) {
         super(message, options);
+        this.tag = tag || "extract_error";
     }
 }
