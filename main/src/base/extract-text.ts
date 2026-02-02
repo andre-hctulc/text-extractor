@@ -18,7 +18,7 @@ export interface ExtractTextOptions {
 export async function extractText(
     file: File,
     registry?: ExtractorRegistry,
-    { logOriginalErrorCause }: ExtractTextOptions = {}
+    { logOriginalErrorCause }: ExtractTextOptions = {},
 ): Promise<string | null> {
     if (!registry) {
         registry = new ExtractorRegistry([], "all");
@@ -39,12 +39,12 @@ export async function extractText(
             console.error(
                 `Error during text extraction:\n${
                     error instanceof Error ? error.stack || error.message : String(error)
-                }`
+                }`,
             );
         }
         if (error instanceof ExtractError) {
             throw error;
         }
-        throw new ExtractError("Error during text extraction", { cause: error });
+        throw new ExtractError("Error during text extraction", "extract_error", { cause: error });
     }
 }
