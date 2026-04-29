@@ -2,11 +2,11 @@ import { ExtractError } from "./extract-error.js";
 import { TextExtractor } from "./text-extractor.js";
 
 export enum DefaultExtractor {
-    JSON = "@repo/langchain-text-extractor/json",
-    PDF = "@repo/langchain-text-extractor/pdf",
-    RAW = "@repo/langchain-text-extractor/raw",
-    SHEET = "@repo/langchain-text-extractor/sheet",
-    IMAGE_TESSERACT = "@repo/langchain-text-extractor/tesseract",
+    JSON = "default_json",
+    PDF = "default_pdf",
+    RAW = "default_raw",
+    SHEET = "default_sheet",
+    TESSERACT = "default_tesseract",
 }
 
 export async function importExtractor(path: string): Promise<TextExtractor> {

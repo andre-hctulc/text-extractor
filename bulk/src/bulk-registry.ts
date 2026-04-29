@@ -1,7 +1,11 @@
-import { ExtractorRegistry, TextExtractor } from "@repo/langchain-text-extractor";
+import {
+    ExtractorRegistry,
+    TextExtractor,
+    type ExtractorRegistryOptions,
+} from "@repo/langchain-text-extractor";
 
 export class BulkRegistry extends ExtractorRegistry {
-    constructor(customExtractors: TextExtractor[] = []) {
-        super(customExtractors, "all");
+    constructor(customExtractors: TextExtractor[] = [], options?: ExtractorRegistryOptions) {
+        super(customExtractors, "all", options);
     }
 }

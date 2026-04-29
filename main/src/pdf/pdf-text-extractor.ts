@@ -1,5 +1,6 @@
 import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
 import { LangchainTextExtractor } from "../base/langchain-text-extractor.js";
+import { DefaultExtractor } from "../base/importer.js";
 
 /**
  * Uses Langchain's {@link PDFLoader} to extract text from PDF files.
@@ -8,7 +9,7 @@ import { LangchainTextExtractor } from "../base/langchain-text-extractor.js";
  */
 export class PdfTextExtractor extends LangchainTextExtractor {
     constructor() {
-        super("pdf");
+        super(DefaultExtractor.PDF);
     }
 
     canExtract(file: File) {

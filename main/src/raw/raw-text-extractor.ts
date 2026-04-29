@@ -1,3 +1,4 @@
+import { DefaultExtractor } from "../base/importer.js";
 import { TextExtractor } from "../base/text-extractor.js";
 
 const RAW = new Set([
@@ -27,7 +28,7 @@ const RAW = new Set([
 
 export class RawTextExtractor extends TextExtractor {
     constructor() {
-        super("raw");
+        super(DefaultExtractor.RAW);
     }
 
     override readonly priority = 10;

@@ -1,23 +1,40 @@
 import { DefaultExtractor, importExtractor } from "./importer.js";
 import type { TextExtractor } from "./text-extractor.js";
 
+export interface ExtractorRegistryOptions {
+    /**
+     * List of extractor names to ignore
+     */
+    ignore?: string[];
+}
+
 export class ExtractorRegistry {
     #extractors = new Map<string, TextExtractor>();
     #defaults: DefaultExtractor[];
+    #ignoreSet: Set<string>;
 
-    constructor(customExtractors: TextExtractor[] = [], defaults: DefaultExtractor[] | "all" = []) {
+    constructor(
+        customExtractors: TextExtractor[] = [],
+        defaults: DefaultExtractor[] | "all" = [],
+        options?: ExtractorRegistryOptions,
+    ) {
+        this.#ignoreSet = new Set(options?.ignore || []);
+
         if (defaults === "all") {
             this.#defaults = [
-                DefaultExtractor.IMAGE_TESSERACT,
+                DefaultExtractor.TESSERACT,
                 DefaultExtractor.PDF,
                 DefaultExtractor.SHEET,
                 DefaultExtractor.RAW,
                 DefaultExtractor.JSON,
-            ];
+            ].filter((def) => !this.#ignoreSet.has(def));
         } else {
-            this.#defaults = defaults;
+            this.#defaults = defaults.filter((def) => !this.#ignoreSet.has(def));
         }
         customExtractors.forEach((extractor) => {
+            if (this.#ignoreSet.has(extractor.name)) {
+                return;
+            }
             this.#extractors.set(extractor.name, extractor);
         });
     }
@@ -36,8 +53,10 @@ export class ExtractorRegistry {
     }
 
     async #importDefaults() {
-        for (const path of this.#defaults) {
-            const extractor = await importExtractor(path);
+        for (const name of this.#defaults) {
+            // TODO adjust path
+            const strippedName = name.replace("default_", "");
+            const extractor = await importExtractor(`@repo/langchain-text-extractor/${strippedName}`);
             this.#extractors.set(extractor.name, extractor);
         }
     }
@@ -55,7 +74,12 @@ export class ExtractorRegistry {
     }
 
     add(...extractors: TextExtractor[]): this {
-        extractors.forEach((extractor) => this.#extractors.set(extractor.name, extractor));
+        extractors.forEach((extractor) => {
+            if (this.#ignoreSet.has(extractor.name)) {
+                return;
+            }
+            this.#extractors.set(extractor.name, extractor);
+        });
         return this;
     }
 

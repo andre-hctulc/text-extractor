@@ -1,3 +1,4 @@
+import { DefaultExtractor } from "../base/importer.js";
 import { TextExtractor } from "../base/text-extractor.js";
 import Tesseract from "tesseract.js";
 
@@ -13,7 +14,7 @@ const IMG = [
 
 export class TesseractTextExtractor extends TextExtractor {
     constructor() {
-        super("tesseract");
+        super(DefaultExtractor.TESSERACT);
     }
 
     canExtract(file: File): boolean {

@@ -1,8 +1,9 @@
+import { DefaultExtractor } from "../base/importer.js";
 import { TextExtractor } from "../base/text-extractor.js";
 
 export class JSONTextExtractor extends TextExtractor {
     constructor() {
-        super("json");
+        super(DefaultExtractor.JSON);
     }
 
     override canExtract(file: File) {
