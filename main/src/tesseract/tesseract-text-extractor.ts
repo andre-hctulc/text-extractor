@@ -23,7 +23,7 @@ export class TesseractTextExtractor extends TextExtractor {
 
     async extractText(file: File): Promise<string> {
         return new Promise((resolve, reject) => {
-            // IMPORTANT: 
+            // IMPORTANT:
             // Tesseract.recognize can throw uncatchable errors via process.nextTick()
             // when worker errors occur (e.g., "Error attempting to read image"). These errors
             // bypass normal Promise catch blocks and try-catch statements, causing unhandled

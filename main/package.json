@@ -1,5 +1,5 @@
 {
-    "name": "@repo/langchain-text-extractor",
+    "name": "@repo/text-extractor",
     "version": "0.0.1",
     "description": "",
     "type": "module",
@@ -12,36 +12,32 @@
     },
     "main": "./dist/base/index.js",
     "exports": {
-        ".": {
-            "import": "./dist/base/index.js"
-        },
-        "./json": {
-            "import": "./dist/json/index.js"
-        },
-        "./pdf": {
-            "import": "./dist/pdf/index.js"
-        },
-        "./raw": {
-            "import": "./dist/raw/index.js"
-        },
-        "./tesseract": {
-            "import": "./dist/tesseract/index.js"
-        },
-        "./sheet": {
-            "import": "./dist/sheet/index.js"
-        }
+        ".": "./dist/base/index.js",
+        "./json": "./dist/json/index.js",
+        "./pdf": "./dist/pdf/index.js",
+        "./raw": "./dist/raw/index.js",
+        "./tesseract": "./dist/tesseract/index.js",
+        "./sheet": "./dist/sheet/index.js"
     },
     "keywords": [],
     "author": "André Thomas",
     "license": "ISC",
-    "dependencies": {
-        "langchain": "^1.2.25"
-    },
-    "devDependencies": {
-        "@langchain/community": "^1.1.16",
-        "@types/node": "^24.10.1",
+    "dependencies": {},
+    "peerDependencies": {
         "pdf-parse": "^2.4.5",
+        "@types/node": "^24.10.1",
         "tesseract.js": "^4.1.4",
         "xlsx": "^0.18.5"
+    },
+    "peerDependenciesMeta": {
+        "pdf-parse": {
+            "optional": true
+        },
+        "tesseract.js": {
+            "optional": true
+        },
+        "xlsx": {
+            "optional": true
+        }
     }
 }

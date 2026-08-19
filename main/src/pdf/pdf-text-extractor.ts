@@ -1,13 +1,11 @@
-import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
-import { LangchainTextExtractor } from "../base/langchain-text-extractor.js";
+import { PDFParse } from "pdf-parse";
+import { TextExtractor } from "../base/text-extractor.js";
 import { DefaultExtractor } from "../base/importer.js";
 
 /**
- * Uses Langchain's {@link PDFLoader} to extract text from PDF files.
- *
- * Requires dependencies `pdf-parse` and `@langchain/community` .
+ * Uses {@link https://www.npmjs.com/package/pdf-parse pdf-parse} to extract text from PDF files.
  */
-export class PdfTextExtractor extends LangchainTextExtractor {
+export class PdfTextExtractor extends TextExtractor {
     constructor() {
         super(DefaultExtractor.PDF);
     }
@@ -16,7 +14,10 @@ export class PdfTextExtractor extends LangchainTextExtractor {
         return file.type === "application/pdf" || file.type === "application/x-pdf";
     }
 
-    createLoader(file: File) {
-        return new PDFLoader(file, { splitPages: false });
+    async extractText(file: File): Promise<string> {
+        const arrayBuffer = await file.arrayBuffer();
+        const parser = new PDFParse({ data: arrayBuffer });
+        const data = await parser.getText();
+        return data.text;
     }
 }
