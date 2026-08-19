@@ -1,13 +1,13 @@
-# langchain-text-extractor
+# text-extractor
 
-Extract text from any file using [LangChain](https://www.langchain.com) document loaders or _custom_ text extractors.
+Extract text from any file
 
 ## Usage
 
 ### Basic usage
 
 ```ts
-import { extractText, ExtractorRegistry, DefaultExtractor } from "langchain-text-extractor";
+import { extractText, ExtractorRegistry, DefaultExtractor } from "text-extractor";
 import { loadFile, myExtractor } from "./my-setup";
 
 // load a file
@@ -59,29 +59,4 @@ export class SimpleTextExtractor extends TextExtractor {
 // Use the extractor
 const simpleRegistry = new ExtractorRegistry([new SimpleTextExtractor()]);
 const text = await extractText(file, simpleRegistry);
-```
-
-### Custom LangChain Extractors
-
-```ts
-import { LangchainTextExtractor, DocumentLoader } from "../base/text-extractor.js";
-import { MyLoader } from "./my-loader";
-
-export class LangchainExampleTextExtractor extends LangchainTextExtractor {
-    constructor() {
-        super("langchain-example");
-    }
-
-    override canExtract(file: File) {
-        return MyLoader.test(file.name);
-    }
-
-    override async createLoader(): DocumentLoader {
-        return new MyLoader();
-    }
-}
-
-// Use the extractor
-const myRegistry = new ExtractorRegistry([new LangchainExampleTextExtractor()]);
-const text = await extractText(file, myRegistry);
 ```
