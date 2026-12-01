@@ -4,10 +4,11 @@
     "description": "",
     "type": "module",
     "scripts": {
+        "build": "tsc",
+        "prebuild": "rm -rf dist",
+        "prepack": "npm run build",
         "tc": "tsc --noEmit",
         "tc:watch": "tsc --noEmit --watch",
-        "prebuild": "rm -rf dist",
-        "build": "tsc",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "main": "./dist/base/index.js",
@@ -23,9 +24,11 @@
     "author": "André Thomas",
     "license": "ISC",
     "dependencies": {},
+    "devDependencies": {
+        "@types/node": "^24"
+    },
     "peerDependencies": {
         "pdf-parse": "^2.4.5",
-        "@types/node": "^24.10.1",
         "tesseract.js": "^4.1.4",
         "xlsx": "^0.18.5"
     },

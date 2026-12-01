@@ -16,6 +16,7 @@
         "alwaysStrict": true,
         "skipLibCheck": true,
         "outDir": "dist",
+        "rootDir": "src",
         "verbatimModuleSyntax": true,
         "noImplicitOverride": true
     },

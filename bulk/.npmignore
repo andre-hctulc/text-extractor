@@ -1,0 +1,14 @@
+tsconfig.json
+test
+tsconfig.test.json
+jest.config.*
+src
+.vscode
+*.code-workspace
+.DS_Store
+index.ts
+docs
+scripts
+.env
+.turbo
+eslint.config.*

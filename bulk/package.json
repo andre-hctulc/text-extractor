@@ -5,10 +5,11 @@
     "description": "",
     "type": "module",
     "scripts": {
+        "prepack": "npm run build",
+        "build": "tsc",
         "tc": "tsc --noEmit",
         "tc:watch": "tsc --noEmit --watch",
         "prebuild": "rm -rf dist",
-        "build": "tsc",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "main": "./dist/index.js",
@@ -16,12 +17,14 @@
     "author": "André Thomas",
     "license": "ISC",
     "dependencies": {
-        "@repo/text-extractor": "workspace:*",
         "pdf-parse": "^2.4.5",
         "tesseract.js": "^4.1.4",
         "xlsx": "^0.18.5"
     },
     "devDependencies": {
-        "@types/node": "^24.10.1"
+        "@types/node": "^24"
+    },
+    "peerDependencies": {
+        "@repo/text-extractor": "workspace:^"
     }
 }
